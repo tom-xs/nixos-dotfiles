@@ -60,6 +60,7 @@
     nil
     nixd
     postman
+    clojure
 
     # Utils
     libreoffice-still

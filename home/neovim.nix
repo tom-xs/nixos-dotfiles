@@ -44,6 +44,9 @@
       typescript-language-server
       kotlin-language-server
       ktlint
+      clojure
+      clojure-lsp
+      clj-kondo
     ];
 
     plugins = with pkgs.vimPlugins; [
@@ -99,6 +102,9 @@
       cmp-nvim-lsp-signature-help
       cmp-treesitter
       copilot-lua
+      conjure
+      cmp-conjure
+      nvim-paredit
     ];
 
     initLua = ''
@@ -152,7 +158,7 @@
       -- Project
       require("project_nvim").setup({
         detection_methods = { "pattern" },
-        patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "flake.nix", "mix.exs" },
+        patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "flake.nix", "mix.exs", "deps.edn" },
       })
       require('telescope').load_extension('projects')
       require('telescope').load_extension('ui-select')
@@ -197,6 +203,12 @@
       })
 
       require("nvim-autopairs").setup()
+      -- In Clojure ' quotes a form ('(1 2 3)), so don't auto-close it
+      for _, rule in ipairs(require("nvim-autopairs").get_rules("'")) do
+        rule.not_filetypes = vim.list_extend(rule.not_filetypes or {}, { "clojure" })
+      end
+
+      require("nvim-paredit").setup()
       require("nvim-surround").setup()
       require("todo-comments").setup()
       require("ibl").setup()
@@ -321,12 +333,13 @@
           yaml = false,
           hcl = false,
           properties = false,
+          clojure = false, -- Advent of Code: no AI help
         },
       })
 
       -- LSP & CMP
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
-      local servers = { "lua_ls", "nil_ls", "nixd", "rust_analyzer", "pyright", "elixirls", "gopls", "clangd", "sqls", "gleam", "docker_compose_language_service", "dockerfilels", "ts_ls", "kotlin_language_server" }
+      local servers = { "lua_ls", "nil_ls", "nixd", "rust_analyzer", "pyright", "elixirls", "gopls", "clangd", "sqls", "gleam", "docker_compose_language_service", "dockerfilels", "ts_ls", "kotlin_language_server", "clojure_lsp" }
 
       for _, lsp in ipairs(servers) do
           if vim.lsp.config then
@@ -406,6 +419,7 @@
               { name = 'nvim_lsp_signature_help' },
               { name = 'treesitter' },
               { name = 'luasnip' },
+              { name = 'conjure' },
               { name = 'path' },
           }, {
               { name = 'buffer' },
@@ -413,4 +427,13 @@
       })
     '';
   };
+
+  home.file.".clojure/deps.edn".text = ''
+    {:aliases
+     {:nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}
+                           cider/cider-nrepl {:mvn/version "0.64.1"}}
+              :main-opts ["-m" "nrepl.cmdline"
+                          "--middleware" "[cider.nrepl/cider-middleware]"
+                          "--interactive"]}}}
+  '';
 }
