@@ -47,6 +47,7 @@
       clojure
       clojure-lsp
       clj-kondo
+      gleam
     ];
 
     plugins = with pkgs.vimPlugins; [
@@ -198,6 +199,7 @@
               cpp = { "clang-format" },
               dockerfile = { "hadolint" },
               kotlin = { "ktlint" },
+              gleam = { "gleam" },
           },
           format_on_save = { timeout_ms = 500, lsp_fallback = true },
       })

@@ -61,6 +61,9 @@
     nixd
     postman
     clojure
+    gleam
+    erlang
+    rebar3
 
     # Utils
     libreoffice-still
