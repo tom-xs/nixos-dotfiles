@@ -26,8 +26,6 @@
     ../../home/shell.nix
     ../../home/herdr.nix
     ../../home/tmux.nix
-    ../../home/konsole.nix
-    ../../home/emacs.nix
     ../../home/agent-skills.nix
     ../../home/fonts.nix
     ../../home/orca.nix
@@ -46,9 +44,8 @@
 
   home.packages = with pkgs; [
     # Fun
-    inputs.helium.packages.${system}.default
     spotify
-    vesktop
+    discord
     telegram-desktop
 
     # Programming

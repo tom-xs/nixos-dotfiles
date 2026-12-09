@@ -119,7 +119,10 @@ let
 in
 {
   # Install herdr package
-  home.packages = [ herdr ];
+  home.packages = [
+    herdr
+    # pkgs.herdr-desktop
+  ];
 
   # Create config directory and config file
   xdg.configFile."herdr/config.toml".text = configToml;

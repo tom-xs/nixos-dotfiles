@@ -3,9 +3,6 @@ let
   colors = import ../lib/everforest.nix { inherit themeVariant; };
 in
 {
-  # On non-NixOS hosts, GPU drivers for Nix apps come from the
-  # `non-nixos-gpu-setup` step (printed by home-manager switch), so no nixGL
-  # wrapper is needed here.
   programs.alacritty = {
     enable = true;
 

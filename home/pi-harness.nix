@@ -69,6 +69,7 @@ let
     "npm:cc-safety-net@2.7.7" # blocks destructive shell commands and secret-file access
     "npm:pi-lens@4.4.10" # lint, type and format feedback after edits
     "npm:pi-subagents@0.87.0" # delegate work to sub-agents and scripted workflows
+    "npm:@czottmann/pi-automode@1.18.0" # Claude Code-style auto mode guardrail for tool calls
   ];
 in
 {
