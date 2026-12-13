@@ -159,7 +159,7 @@
       -- Project
       require("project_nvim").setup({
         detection_methods = { "pattern" },
-        patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "flake.nix", "mix.exs", "deps.edn" },
+        patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "flake.nix", "mix.exs", "deps.edn", "gleam.toml" },
       })
       require('telescope').load_extension('projects')
       require('telescope').load_extension('ui-select')
